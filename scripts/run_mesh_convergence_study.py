@@ -63,10 +63,14 @@ def collect_mesh_metrics(model: BeamModel, mesh_path: Path, frd_path: Path,
                 (row[1][i] - target[i]) ** 2 for i in range(3)))
             chosen.add(nearest[0])
         band = [row for row in stress_rows if row[0] in chosen]
-    monitor_max = max(row[2] for row in band)
+    peak_monitor_row = max(band, key=lambda row: row[2])
+    monitor_max = peak_monitor_row[2]
+    monitor_peak_x = peak_monitor_row[1][0]
     monitor_ids = [row[0] for row in band]
-    section_x = 0.5 * model.length_m
-    section_moment = abs(model.distributed_load_n_per_m) * (model.length_m - section_x) ** 2 / 2
+    # Compare the peak monitor node with the 1D beam reference at that same
+    # longitudinal coordinate; do not compare an x-band maximum with the
+    # reference at the band centre.
+    section_moment = abs(model.distributed_load_n_per_m) * (model.length_m - monitor_peak_x) ** 2 / 2
     reference_midspan_stress = section_moment * (model.height_m / 2) / model.second_moment_area_m4
 
     eq = manifest.get("equilibrium_verification", {})
@@ -85,7 +89,8 @@ def collect_mesh_metrics(model: BeamModel, mesh_path: Path, frd_path: Path,
         "global_max_nodal_von_mises_pa": global_max,
         "midspan_outer_fibre_monitor_max_nodal_von_mises_pa": monitor_max,
         "midspan_monitor_node_count": len(monitor_ids),
-        "midspan_reference_bending_stress_pa": reference_midspan_stress,
+        "midspan_monitor_peak_node_x_m": monitor_peak_x,
+        "midspan_reference_bending_stress_at_peak_x_pa": reference_midspan_stress,
         "midspan_monitor_relative_error_vs_beam_reference": _relative_change(monitor_max, reference_midspan_stress),
         "force_relative_error": eq.get("force_relative_error"),
         "moment_relative_error": eq.get("moment_y_relative_error"),
@@ -197,6 +202,7 @@ def main() -> int:
                f"- Mean tip displacement: {tip_change:.3%}",
                f"- Midspan outer-fibre nodal stress monitor: {stress_change:.3%}",
                f"- Global maximum nodal stress change: {final['global_stress_successive_relative_change']:.3%}",
+               f"- Midspan monitor peak-node error versus the beam reference at the same x: {final['midspan_monitor_relative_error_vs_beam_reference']:.3%}",
                "", "## Interpretation boundaries", ""]
     report.extend(f"- {item}" for item in summary["limitations"])
     (out / "M1_MESH_STUDY_REPORT.md").write_text("\n".join(report) + "\n", encoding="utf-8")

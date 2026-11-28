@@ -16,7 +16,7 @@ Run seven Gmsh/CalculiX C3D4 meshes for the same cantilever model, preserving ea
 
 ## Screening criterion
 
-The finest two mesh levels are compared for mean tip displacement and the midspan stress monitor. A 5% successive-change threshold is used as a screening indicator only. The study does not claim asymptotic convergence from two levels; trend inspection across all five levels remains required.
+The finest two mesh levels are compared for mean tip displacement and the midspan stress monitor. A 5% successive-change threshold is used as a screening indicator only. The midspan monitor peak is compared with the Euler-Bernoulli bending-stress reference at the peak node’s actual x-coordinate, rather than the centre of the monitor band. The study does not claim asymptotic convergence from two levels; trend inspection across all five levels remains required.
 
 ## Interpretation boundaries
 
