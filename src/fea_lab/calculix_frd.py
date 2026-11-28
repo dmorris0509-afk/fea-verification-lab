@@ -55,8 +55,27 @@ def read_frd_nodal_blocks(path: str | Path, wanted: dict[str, int] | None = None
                 ncomp = int(line[13:18].strip())
             except ValueError as exc:
                 raise ValueError(f"Malformed FRD -4 header for {name}: {line!r}") from exc
-            if ncomp != expected[name]:
-                raise ValueError(f"FRD {name} has {ncomp} components; expected {expected[name]}")
+            record_ncomp = expected[name]
+            if ncomp != record_ncomp:
+                # CalculiX can declare DISP with a fourth descriptor, ALL,
+                # although each nodal -1 record still carries only D1/D2/D3.
+                # Validate that exact metadata shape; never parse ALL as a
+                # fourth numeric displacement component.
+                if name == "DISP" and ncomp == record_ncomp + 1:
+                    descriptors = []
+                    for descriptor_line in lines[i + 1:i + 1 + ncomp]:
+                        if not descriptor_line.startswith(" -5"):
+                            break
+                        descriptors.append(descriptor_line[5:13].strip().upper())
+                    if descriptors != ["D1", "D2", "D3", "ALL"]:
+                        raise ValueError(
+                            f"Unsupported CalculiX DISP descriptors: {descriptors!r}"
+                        )
+                else:
+                    raise ValueError(
+                        f"FRD {name} declares {ncomp} components; "
+                        f"expected {record_ncomp} data components"
+                    )
             if not in_result_increment:
                 # Some valid exports omit the 100C line; accept explicit data blocks.
                 in_result_increment = True
@@ -65,13 +84,19 @@ def read_frd_nodal_blocks(path: str | Path, wanted: dict[str, int] | None = None
             while i < len(lines) and not lines[i].startswith(" -3"):
                 row = lines[i]
                 if row.startswith(" -1"):
-                    if len(row) < _VALUE_START + ncomp * _VALUE_WIDTH:
+                    if len(row) < _VALUE_START + record_ncomp * _VALUE_WIDTH:
                         raise ValueError(f"Truncated FRD {name} record at line {i+1}")
                     try:
                         node_id = int(row[_NODE_ID_START:_NODE_ID_END].strip())
                     except ValueError as exc:
                         raise ValueError(f"Malformed node id in FRD {name} at line {i+1}") from exc
-                    values = tuple(_float_field(row[_VALUE_START+j*_VALUE_WIDTH:_VALUE_START+(j+1)*_VALUE_WIDTH]) for j in range(ncomp))
+                    values = tuple(
+                        _float_field(
+                            row[_VALUE_START + j * _VALUE_WIDTH:
+                                _VALUE_START + (j + 1) * _VALUE_WIDTH]
+                        )
+                        for j in range(record_ncomp)
+                    )
                     if node_id in block:
                         raise ValueError(f"Duplicate node {node_id} in FRD {name} block")
                     block[node_id] = values

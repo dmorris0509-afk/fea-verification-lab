@@ -32,6 +32,29 @@ class CalculixFrdTests(unittest.TestCase):
             self.assertEqual(audit['element_count'],1)
             self.assertEqual(audit['maximum_von_mises'],100)
 
+    def test_reads_calculix_disp_header_with_non_numeric_all_descriptor(self):
+        frd = (
+            '  100C\n'
+            ' -4  DISP        4    1\n'
+            ' -5  D1          1    2    1    0\n'
+            ' -5  D2          1    2    2    0\n'
+            ' -5  D3          1    2    3    0\n'
+            ' -5  ALL         1    2    0    0    1ALL\n'
+            + rec(7, (1.25, -2.5, 3.75)) + '\n -3\n'
+            + ' -4  STRESS      6    1\n'
+            + ''.join(
+                f' -5  {name:<8} 1 1 {i} 0\n'
+                for i, name in enumerate(('SXX','SYY','SZZ','SXY','SYZ','SZX'), 1)
+            )
+            + rec(7, (10, 20, 30, 4, 5, 6)) + '\n -3\n 9999\n'
+        )
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'realistic.frd'
+            p.write_text(frd)
+            got = read_frd_nodal_blocks(p)
+            self.assertEqual(got['DISP'][7], (1.25, -2.5, 3.75))
+            self.assertEqual(got['STRESS'][7], (10, 20, 30, 4, 5, 6))
+
     def test_rejects_missing_requested_dataset(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'x.frd'; p.write_text('  100C\n -4  DISP        3    1\n -3\n')
