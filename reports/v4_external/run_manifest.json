@@ -1,0 +1,26 @@
+{
+  "project": "FEA Verification Lab \u03a9",
+  "workflow_version": "4.0",
+  "created_utc": "2026-11-28T19:39:05Z",
+  "python": "3.13.5",
+  "model": {
+    "length_m": 1.0,
+    "width_m": 0.05,
+    "height_m": 0.1,
+    "youngs_modulus_pa": 200000000000.0,
+    "distributed_load_n_per_m": 1000.0,
+    "poisson_ratio": 0.3
+  },
+  "mesh_size_m": 0.025,
+  "executables": {
+    "gmsh": null,
+    "calculix": null
+  },
+  "status": "BLOCKED_EXTERNAL_TOOLS_MISSING",
+  "claims": {
+    "mesh_generated": false,
+    "solver_executed": false,
+    "results_independently_verified": false
+  },
+  "message": "Gmsh is not installed. Geometry was prepared; no mesh or solver result is claimed."
+}

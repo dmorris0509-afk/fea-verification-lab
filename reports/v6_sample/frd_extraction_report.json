@@ -1,0 +1,32 @@
+{
+  "status": "FRD_FIELDS_EXTRACTED_STRESS_ARITHMETIC_AUDITED",
+  "source": "/mnt/data/fea_verification_lab/examples/stress/sample_calculix_ascii.frd",
+  "increment_policy": "last occurrence of each requested result block",
+  "displacement_nodes": 2,
+  "stress_nodes": 2,
+  "stress_export": {
+    "status": "FRD_STRESS_EXPORTED",
+    "records": 2,
+    "identifier_kind": "node_id",
+    "source": "examples/stress/sample_calculix_ascii.frd",
+    "output": "reports/v6_sample/nodal_stress.csv",
+    "warning": "FRD STRESS values are extrapolated nodal values, not integration-point element stresses."
+  },
+  "stress_tensor_audit": {
+    "status": "STRESS_COMPONENT_AUDIT_PASS",
+    "element_count": 2,
+    "stress_unit": "Pa",
+    "maximum_von_mises": 200.0,
+    "minimum_von_mises": 100.0,
+    "maximum_element_id": 2,
+    "supplied_von_mises_rows_checked": 0,
+    "relative_tolerance": 1e-06,
+    "scope_warning": "Checks stress tensor arithmetic and optional supplied invariants; does not establish stress convergence, singularity resolution, or design safety."
+  },
+  "limitations": [
+    "ASCII long-I10 FRD only; binary and short-I5 FRD are rejected/not supported.",
+    "Stress values are extrapolated nodal values, not integration-point stresses.",
+    "This checks tensor arithmetic, not physical accuracy, convergence, singularities, or design safety.",
+    "No live CalculiX solver run is implied by parsing a supplied FRD file."
+  ]
+}

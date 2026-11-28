@@ -1,0 +1,33 @@
+name: Live Gmsh + CalculiX benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - 'examples/**'
+      - 'run_external_v4.py'
+      - 'scripts/**'
+      - '.github/workflows/live-fea.yml'
+jobs:
+  live-benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Gmsh and CalculiX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gmsh calculix-ccx python3-numpy
+      - name: Check toolchain
+        run: python3 scripts/doctor.py
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Execute live 3D benchmark
+        run: scripts/run_live_benchmark.sh
+      - name: Upload solver evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fea-live-benchmark-evidence
+          path: reports/v9_live_benchmark/
+          if-no-files-found: warn

@@ -1,0 +1,124 @@
+{
+  "model": {
+    "length_m": 1.0,
+    "width_m": 0.05,
+    "height_m": 0.1,
+    "youngs_modulus_pa": 200000000000.0,
+    "distributed_load_n_per_m": 1000.0,
+    "poisson_ratio": 0.3
+  },
+  "section_properties": {
+    "area_m2": 0.005000000000000001,
+    "second_moment_area_m4": 4.166666666666668e-06
+  },
+  "verification": {
+    "status": "PASS",
+    "checks": {
+      "tip_deflection_matches_reference": true,
+      "tip_rotation_matches_reference": true,
+      "vertical_reaction_equilibrium": true,
+      "moment_reaction_equilibrium": true,
+      "displacement_field_within_tolerance": true,
+      "curvature_field_within_tolerance": true,
+      "maximum_bending_stress_within_2_percent": true
+    },
+    "metrics": {
+      "elements": 8,
+      "tip_deflection_fe_m": 0.00014999999999997275,
+      "tip_deflection_reference_m": 0.00014999999999999996,
+      "tip_deflection_relative_error": 1.8142316352924112e-13,
+      "tip_rotation_fe_rad": 0.00019999999999995664,
+      "tip_rotation_reference_rad": 0.00019999999999999996,
+      "tip_rotation_relative_error": 2.1656938395397956e-13,
+      "reaction_vertical_fe_n": -999.9999999999309,
+      "reaction_vertical_reference_n": -1000.0,
+      "reaction_vertical_relative_error": 6.912159733474254e-14,
+      "reaction_moment_fe_nm": -499.9999999999681,
+      "reaction_moment_reference_nm": -500.0,
+      "reaction_moment_relative_error": 6.37783159618266e-14,
+      "displacement_field_relative_l2_error": 6.398222979473973e-06,
+      "curvature_field_relative_l2_error": 0.0026041666666672815,
+      "maximum_bending_stress_fe_pa": 5984374.999999616,
+      "maximum_bending_stress_reference_pa": 5999999.999999998,
+      "maximum_bending_stress_relative_error": 0.002604166666730308
+    },
+    "tolerances": {
+      "displacement_field_relative_l2": 0.02,
+      "curvature_field_relative_l2": 0.05,
+      "equilibrium_relative": 1e-08,
+      "tip_quantities_relative": 1e-06
+    },
+    "limitations": [
+      "Linear elastic Euler-Bernoulli beam theory only.",
+      "Small displacement and small rotation assumptions.",
+      "Prismatic rectangular cross-section and constant material properties.",
+      "Static uniform transverse load; no shear deformation, plasticity, contact, buckling, or dynamics.",
+      "This benchmark is not a design certification or substitute for a qualified engineer's review."
+    ]
+  },
+  "nodal_results": [
+    {
+      "node": 1,
+      "x_m": 0.0,
+      "vertical_displacement_m": 0.0,
+      "rotation_rad": 0.0,
+      "closed_form_displacement_m": 0.0
+    },
+    {
+      "node": 2,
+      "x_m": 0.125,
+      "vertical_displacement_m": 4.309082031249727e-06,
+      "rotation_rad": 6.601562499999585e-05,
+      "closed_form_displacement_m": 4.309082031249999e-06
+    },
+    {
+      "node": 3,
+      "x_m": 0.25,
+      "vertical_displacement_m": 1.582031249999897e-05,
+      "rotation_rad": 0.00011562499999999225,
+      "closed_form_displacement_m": 1.5820312499999996e-05
+    },
+    {
+      "node": 4,
+      "x_m": 0.375,
+      "vertical_displacement_m": 3.2629394531247186e-05,
+      "rotation_rad": 0.00015117187499997942,
+      "closed_form_displacement_m": 3.262939453124999e-05
+    },
+    {
+      "node": 5,
+      "x_m": 0.5,
+      "vertical_displacement_m": 5.3124999999993885e-05,
+      "rotation_rad": 0.00017499999999996793,
+      "closed_form_displacement_m": 5.312499999999999e-05
+    },
+    {
+      "node": 6,
+      "x_m": 0.625,
+      "vertical_displacement_m": 7.598876953123927e-05,
+      "rotation_rad": 0.0001894531249999585,
+      "closed_form_displacement_m": 7.598876953124998e-05
+    },
+    {
+      "node": 7,
+      "x_m": 0.75,
+      "vertical_displacement_m": 0.00010019531249998376,
+      "rotation_rad": 0.0001968749999999536,
+      "closed_form_displacement_m": 0.00010019531249999998
+    },
+    {
+      "node": 8,
+      "x_m": 0.875,
+      "vertical_displacement_m": 0.00012501220703122815,
+      "rotation_rad": 0.00019960937499995715,
+      "closed_form_displacement_m": 0.00012501220703124997
+    },
+    {
+      "node": 9,
+      "x_m": 1.0,
+      "vertical_displacement_m": 0.00014999999999997275,
+      "rotation_rad": 0.00019999999999995664,
+      "closed_form_displacement_m": 0.00014999999999999996
+    }
+  ]
+}

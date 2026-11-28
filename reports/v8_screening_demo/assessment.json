@@ -1,0 +1,46 @@
+{
+  "assessment": "ENGINEERING_EVIDENCE_SCREEN",
+  "status": "REVIEW",
+  "model": {
+    "length_m": 1.0,
+    "width_m": 0.05,
+    "height_m": 0.1,
+    "youngs_modulus_pa": 200000000000.0,
+    "poisson_ratio": 0.3,
+    "distributed_load_n_per_m": 1000.0,
+    "length_to_largest_cross_section_ratio": 10.0
+  },
+  "inputs": {
+    "allowable_stress_pa": null,
+    "observed_max_von_mises_pa": null,
+    "convergence_change": null,
+    "mesh_min_quality": null
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "code": "SLENDERNESS_RECORDED",
+      "message": "Length-to-largest-cross-section ratio is 10; this is a screening metric, not proof of beam-theory validity."
+    },
+    {
+      "severity": "REVIEW",
+      "code": "ALLOWABLE_STRESS_MISSING",
+      "message": "No material/design allowable was supplied; strength or safety-factor conclusions are unavailable."
+    },
+    {
+      "severity": "REVIEW",
+      "code": "CONVERGENCE_EVIDENCE_MISSING",
+      "message": "No mesh-refinement change was supplied; discretization sensitivity is unknown."
+    },
+    {
+      "severity": "REVIEW",
+      "code": "MESH_QUALITY_MISSING",
+      "message": "No mesh-quality metric was supplied."
+    }
+  ],
+  "limitations": [
+    "Screening aid only; not a certified engineering review or design approval.",
+    "Material allowables, load combinations, safety factors, fatigue, buckling, contact, and applicable codes require project-specific engineering review.",
+    "A mesh-quality scalar and a single convergence increment do not establish solution accuracy."
+  ]
+}

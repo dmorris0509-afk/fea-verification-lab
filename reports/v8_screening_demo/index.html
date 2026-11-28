@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FEA Evidence Assessment</title>
+<style>body{font:16px system-ui;max-width:1000px;margin:40px auto;padding:0 20px;color:#182230}.status{padding:14px;border:1px solid #9aa4b2;border-radius:10px;font-weight:700}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border-bottom:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}small{color:#526070}</style>
+<h1>Engineering Simulation Evidence Assessment</h1><p class="status">Status: REVIEW</p><p><small>Rule-based screening output. Not a certified engineering review or design approval.</small></p>
+<h2>Findings</h2><table><thead><tr><th>Severity</th><th>Check</th><th>Interpretation</th></tr></thead><tbody><tr><td>INFO</td><td>SLENDERNESS_RECORDED</td><td>Length-to-largest-cross-section ratio is 10; this is a screening metric, not proof of beam-theory validity.</td></tr><tr><td>REVIEW</td><td>ALLOWABLE_STRESS_MISSING</td><td>No material/design allowable was supplied; strength or safety-factor conclusions are unavailable.</td></tr><tr><td>REVIEW</td><td>CONVERGENCE_EVIDENCE_MISSING</td><td>No mesh-refinement change was supplied; discretization sensitivity is unknown.</td></tr><tr><td>REVIEW</td><td>MESH_QUALITY_MISSING</td><td>No mesh-quality metric was supplied.</td></tr></tbody></table>
+<h2>Model inputs</h2><pre>{
+  "length_m": 1.0,
+  "width_m": 0.05,
+  "height_m": 0.1,
+  "youngs_modulus_pa": 200000000000.0,
+  "poisson_ratio": 0.3,
+  "distributed_load_n_per_m": 1000.0,
+  "length_to_largest_cross_section_ratio": 10.0
+}</pre><h2>Limitations</h2><ul><li>Screening aid only; not a certified engineering review or design approval.</li><li>Material allowables, load combinations, safety factors, fatigue, buckling, contact, and applicable codes require project-specific engineering review.</li><li>A mesh-quality scalar and a single convergence increment do not establish solution accuracy.</li></ul></html>

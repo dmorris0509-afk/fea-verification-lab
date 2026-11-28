@@ -1,0 +1,4 @@
+mesh_size,maximum_von_mises
+0.20,9.0e6
+0.10,9.8e6
+0.05,1.0e7
