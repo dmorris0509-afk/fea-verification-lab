@@ -1,0 +1,32 @@
+name: M1 3D Mesh Refinement Study
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - 'scripts/run_mesh_convergence_study.py'
+      - 'examples/benchmark.json'
+      - '.github/workflows/m1-mesh-study.yml'
+jobs:
+  mesh-study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Gmsh and CalculiX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gmsh calculix-ccx python3-numpy
+      - name: Check toolchain
+        run: python3 scripts/doctor.py
+      - name: Run Python tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Execute five-level mesh refinement study
+        run: python3 scripts/run_mesh_convergence_study.py --model examples/benchmark.json --outdir reports/m1_mesh_study --mesh-sizes 0.05 0.035 0.025 0.02 0.015 --change-tolerance 0.05
+      - name: Upload complete mesh and solver evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fea-m1-mesh-study-evidence
+          path: reports/m1_mesh_study/
+          if-no-files-found: warn
