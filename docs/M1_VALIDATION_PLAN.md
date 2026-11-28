@@ -55,3 +55,9 @@ The live seven-level CalculiX study completed successfully in workflow run [4619
 The finest-level changes were 2.03% for global maximum integration-point von Mises stress, 2.03% for the root 10% region maximum, and 1.94% for the midspan outer-fibre monitor. However, the root-region maximum increased monotonically from 4.467 MPa on the coarsest mesh to 6.057 MPa on the finest mesh (26.24% total growth). Therefore the small change between the final two meshes is insufficient to claim fixed-support stress convergence. The root peak remains under review as a possible boundary-condition stress concentration or singularity indicator; no singularity is asserted or resolved by this study.
 
 The study distinguishes DAT integration-point stresses from FRD extrapolated/averaged nodal stresses. The beam-reference comparison at midspan is diagnostic only. Material allowables, yield, fatigue, fracture, and design safety remain outside scope.
+
+## M3 — Local support refinement and stress-distance profile (implementation staged)
+
+M3 introduces a Gmsh Box background field for local refinement around the existing fully fixed `x=0` support face. The controlled study keeps the beam geometry, material, distributed loading, and support boundary condition unchanged while comparing a uniform `0.025 m` baseline with locally refined support-region meshes (`0.0125 m` and `0.008 m` inside the first `0.15 m` of beam length). The script reports integration-point von Mises and absolute longitudinal stress in fixed distance bands from the support, plus mesh counts, DAT coverage, and equilibrium evidence.
+
+The local refinement field and three validation tests pass locally. The user's Mac does not have Gmsh or CalculiX installed, so no local solver run is claimed; the reproducible live run is delegated to the GitHub Actions workflow. Boundary-condition sensitivity is deliberately not mixed into this mesh-only experiment and remains a separate controlled M3 sub-study.
