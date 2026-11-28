@@ -4,7 +4,7 @@
 
 ## Scope
 
-Run five Gmsh/CalculiX C3D4 meshes for the same cantilever model, preserving each mesh, deck, solver output, FRD/DAT files, manifest, and pre-solver quality evidence. Extract nodal displacement and stress and compare selected quantities against independent mechanics references.
+Run seven Gmsh/CalculiX C3D4 meshes for the same cantilever model, preserving each mesh, deck, solver output, FRD/DAT files, manifest, and pre-solver quality evidence. Extract nodal displacement and stress and compare selected quantities against independent mechanics references.
 
 ## Quantities of interest
 

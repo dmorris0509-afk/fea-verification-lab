@@ -103,7 +103,7 @@ def main() -> int:
     parser.add_argument("--model", default="examples/benchmark.json")
     parser.add_argument("--outdir", default="reports/m1_mesh_study")
     parser.add_argument("--mesh-sizes", type=float, nargs="+",
-                        default=[0.05, 0.035, 0.025, 0.02, 0.015])
+                        default=[0.05, 0.035, 0.025, 0.02, 0.015, 0.0125, 0.01])
     parser.add_argument("--change-tolerance", type=float, default=0.05)
     args = parser.parse_args()
     if len(args.mesh_sizes) < 3 or any(x <= 0 for x in args.mesh_sizes):
