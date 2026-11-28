@@ -1,6 +1,20 @@
 # M1 — Independent Numerical Validation Plan
 
-**Status:** IMPLEMENTED STUDY HARNESS; LIVE MULTI-MESH RESULTS PENDING.
+**Status:** SEVEN-LEVEL LIVE STUDY COMPLETED — SCREENING TOLERANCE MET; ENGINEERING CONVERGENCE AND DESIGN VALIDATION NOT CERTIFIED.
+
+**Successful GitHub Actions run:** [46191077947](https://github.com/dmorris0509-afk/fea-verification-lab/actions/runs/46191077947)
+**Source commit:** `cd95a920bee0e9e08a380d718c859b0262b1941a`
+
+## Recorded M1 result
+
+- Seven Gmsh/CalculiX meshes from `h=0.05 m` through `h=0.01 m` completed; the finest mesh contains 6,011 nodes and 25,050 first-order tetrahedra.
+- All seven runs passed the mesh pre-checks, global support force/moment equilibrium checks, and FRD post-processing.
+- At the finest level, mean free-end vertical displacement was `1.46061e-4 m`, 2.70% below the Euler-Bernoulli reference `1.50e-4 m`.
+- The final two meshes changed mean tip displacement by 1.52% and the midspan outer-fibre nodal stress monitor by 4.73%, within the 5% screening threshold.
+- The monitor peak was 2.10% from the beam reference evaluated at that same node's longitudinal coordinate.
+- The global maximum extrapolated nodal von Mises stress changed by 2.55% between the final two meshes; it is reported separately because the fixed-support region may be mesh-sensitive.
+
+The result is labelled `SCREENING_TOLERANCE_MET`, not a formal proof of asymptotic convergence. See `reports/m1_mesh_study/` for the committed summary CSV, JSON, and report. The full per-mesh evidence (mesh, deck, FRD/DAT, logs, and manifests) is preserved in the GitHub Actions artifact `fea-m1-mesh-study-evidence` for run 46191077947.
 
 ## Scope
 
