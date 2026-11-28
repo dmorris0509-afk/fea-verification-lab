@@ -43,3 +43,9 @@ The finest two mesh levels are compared for mean tip displacement and the midspa
 ## Evidence outputs
 
 `mesh_study_summary.csv`, `mesh_study_summary.json`, `M1_MESH_STUDY_REPORT.md`, and one complete evidence directory per mesh level are uploaded as the `fea-m1-mesh-study-evidence` workflow artifact.
+
+## M2 — Integration-point stress recovery (in progress)
+
+The CalculiX input deck now requests `COORD, S` through `*EL PRINT, ELSET=EALL`, in addition to the existing FRD nodal stress output. CalculiX documents `*EL PRINT` stress as integration-point output in the ASCII `.dat` file, while `*EL FILE` writes element stresses extrapolated to and averaged at nodes in the `.frd` file. M2 will parse the actual `.dat` records, preserve element and integration-point identity, compare integration-point tensors against the FRD nodal results without conflating the two, and add a fixed-support stress concentration review.
+
+**M2 status:** output request added; live `.dat` format inspection and parser validation pending. No integration-point result is claimed until the parser has been tested against a fresh live solver artifact.

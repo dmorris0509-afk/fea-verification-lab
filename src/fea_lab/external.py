@@ -135,7 +135,8 @@ def write_calculix_deck(model: BeamModel, mesh: GmshMesh, path: str | Path,
             "*BOUNDARY", "FIXED, 1, 3", "*DLOAD"]
     out += [f"{eid}, P{face_no}, {pressure_pa:.12g}" for eid, face_no, _, _ in loaded_faces]
     out += ["*NODE PRINT, NSET=FIXED", "RF", "*NODE PRINT, NSET=TIP", "U",
-            "*NODE FILE", "U", "*EL FILE", "S", "*END STEP", ""]
+            "*NODE FILE", "U", "*EL FILE", "S",
+            "*EL PRINT, ELSET=EALL", "COORD, S", "*END STEP", ""]
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("\n".join(out), encoding="utf-8")
