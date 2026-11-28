@@ -65,8 +65,19 @@ def _metrics(model: BeamModel, level: Path, mesh_size: float) -> dict:
     midspan = [(r,vm) for r,vm in ip_vm
                if abs(r.x-0.5*model.length_m) <= 0.075*model.length_m
                and abs(r.z) >= 0.40*model.height_m]
+    monitor_method = 'midspan_band_outer_fibre'
     if not midspan:
-        raise ValueError('No integration points satisfy the defined midspan outer-fibre monitor')
+        # Coarse C3D4 meshes may have no centroid in the prescribed outer-
+        # fibre band. Use the nearest integration point to each outer-fibre
+        # target, retaining the fallback label in the evidence.
+        monitor_method = 'nearest_ip_fallback_to_midspan_outer_fibres'
+        chosen = {}
+        for sign in (-1, 1):
+            target = (0.5*model.length_m, 0.0, sign*model.height_m/2)
+            nearest = min(ip_vm, key=lambda pair: sum((getattr(pair[0],axis)-target[i])**2
+                          for i,axis in enumerate(('x','y','z'))))
+            chosen[(nearest[0].element_id,nearest[0].integration_point)] = nearest
+        midspan = list(chosen.values())
     mid_peak = max(midspan, key=lambda pair: abs(pair[0].sxx))
     r, vm = mid_peak
     beam_moment = abs(model.distributed_load_n_per_m) * (model.length_m-r.x)**2 / 2
@@ -88,6 +99,7 @@ def _metrics(model: BeamModel, level: Path, mesh_size: float) -> dict:
         'root_peak_location_m':[root_peak[0].x,root_peak[0].y,root_peak[0].z],
         'midspan_outer_fibre_max_ip_von_mises_pa':mid_peak[1],
         'midspan_peak_abs_sxx_pa':abs(r.sxx),
+        'midspan_monitor_method':monitor_method,
         'midspan_peak_element_id':r.element_id,
         'midspan_peak_location_m':[r.x,r.y,r.z],
         'midspan_beam_reference_abs_sxx_pa':beam_sigma_xx,
