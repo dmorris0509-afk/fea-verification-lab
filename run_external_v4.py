@@ -25,6 +25,8 @@ def main():
     claims = result.get("claims", {})
     completed = claims.get("solver_executed", False) and result.get("status") in {
         "GLOBAL_EQUILIBRIUM_AND_FRD_POSTPROCESS_PASS_STRESS_CONVERGENCE_PENDING",
+        "GLOBAL_EQUILIBRIUM_FRD_AND_INTEGRATION_POINT_OUTPUT_PASS_CONVERGENCE_PENDING",
+        "GLOBAL_EQUILIBRIUM_AND_FRD_POSTPROCESS_PASS_INTEGRATION_POINT_OUTPUT_PENDING",
         "EQUILIBRIUM_REVIEW_FRD_POSTPROCESS_COMPLETE",
     }
     return 0 if completed else 2

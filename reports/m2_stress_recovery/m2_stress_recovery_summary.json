@@ -1,0 +1,389 @@
+{
+  "study": "FEA Verification Lab M2 \u2014 CalculiX integration-point stress recovery",
+  "status": "ROOT_STRESS_REFINEMENT_GROWTH_REVIEW_REQUIRED",
+  "mesh_levels": 7,
+  "change_tolerance": 0.05,
+  "finest_level_successive_changes": {
+    "global_max_ip_von_mises_pa": 0.020257972027108672,
+    "root_10pct_max_ip_von_mises_pa": 0.020257972027108672,
+    "midspan_outer_fibre_max_ip_von_mises_pa": 0.019439912312298566
+  },
+  "root_region_total_refinement_growth": 0.26240299749105833,
+  "root_region_monotonic_increase_across_all_levels": true,
+  "criteria": {
+    "all_integration_point_audits_pass": true,
+    "all_support_equilibrium_pass": true,
+    "all_c3d4_centroid_coordinates_checked": true,
+    "global_ip_stress_change_within_tolerance": true,
+    "root_region_ip_stress_change_within_tolerance": true,
+    "root_region_monotonic_growth_requires_review": true,
+    "midspan_ip_stress_change_within_tolerance": true
+  },
+  "interpretation_boundaries": [
+    "CalculiX DAT S values are element integration-point Cauchy stresses; FRD S values are extrapolated to nodes and averaged across connected elements.",
+    "C3D4 linear tetrahedra use one integration point; the DAT coordinate is checked against each element centroid.",
+    "A stable maximum over a finite root zone is not proof that a mathematical boundary singularity has been resolved.",
+    "The root 10% band is a diagnostic region, not a standards-based stress classification.",
+    "The Euler-Bernoulli beam reference is a simplified 1D comparison and not a 3D stress acceptance criterion.",
+    "No material yield, allowable, fatigue, fracture, safety factor, or design approval is assessed."
+  ],
+  "levels": [
+    {
+      "mesh_size_m": 0.05,
+      "node_count": 176,
+      "tetrahedron_count": 422,
+      "integration_point_count": 422,
+      "integration_points_per_c3d4_element": 1,
+      "max_c3d4_centroid_coordinate_error_m": 4.996904006455377e-08,
+      "integration_point_audit_status": "INTEGRATION_POINT_STRESS_AUDIT_PASS",
+      "global_max_ip_von_mises_pa": 4467477.505862033,
+      "global_max_ip_element_id": 840,
+      "global_max_ip_location_m": [
+        0.02599765,
+        -0.01875,
+        -0.04277522
+      ],
+      "root_10pct_max_ip_von_mises_pa": 4467477.505862033,
+      "root_peak_element_id": 840,
+      "root_peak_location_m": [
+        0.02599765,
+        -0.01875,
+        -0.04277522
+      ],
+      "midspan_outer_fibre_max_ip_von_mises_pa": 851124.8716318542,
+      "midspan_peak_abs_sxx_pa": 911486.0,
+      "midspan_monitor_method": "nearest_ip_fallback_to_midspan_outer_fibres",
+      "midspan_peak_element_id": 491,
+      "midspan_peak_location_m": [
+        0.4938065,
+        9.0355e-31,
+        -0.03781944
+      ],
+      "midspan_beam_reference_abs_sxx_pa": 1162865.4521117525,
+      "midspan_abs_sxx_relative_error_vs_beam": 0.27579079888418745,
+      "global_max_frD_nodal_von_mises_pa": 3513736.4800268263,
+      "global_ip_to_nodal_max_ratio": 1.2714321438891527,
+      "support_equilibrium_status": "EQUILIBRIUM_PASS",
+      "integration_point_export": {
+        "status": "INTEGRATION_POINT_STRESS_EXPORTED",
+        "records": 422,
+        "identifier_kind": "element_id+integration_point",
+        "stress_unit": "Pa",
+        "coordinate_unit": "m",
+        "source_kind": "CalculiX *EL PRINT COORD,S DAT records",
+        "output": "reports/m2_stress_recovery/level_01_h_0.05000/postprocess/integration_point_stress.csv"
+      },
+      "stress_data_distinction": "DAT: element integration-point stress; FRD: extrapolated and nodally averaged stress",
+      "level": 1,
+      "global_max_ip_von_mises_successive_change": null,
+      "root_10pct_max_ip_von_mises_successive_change": null,
+      "midspan_outer_fibre_max_ip_von_mises_successive_change": null
+    },
+    {
+      "mesh_size_m": 0.035,
+      "node_count": 370,
+      "tetrahedron_count": 919,
+      "integration_point_count": 919,
+      "integration_points_per_c3d4_element": 1,
+      "max_c3d4_centroid_coordinate_error_m": 5.011542066009898e-08,
+      "integration_point_audit_status": "INTEGRATION_POINT_STRESS_AUDIT_PASS",
+      "global_max_ip_von_mises_pa": 4685798.724344519,
+      "global_max_ip_element_id": 1736,
+      "global_max_ip_location_m": [
+        0.0208463,
+        0.01886298,
+        0.04395088
+      ],
+      "root_10pct_max_ip_von_mises_pa": 4685798.724344519,
+      "root_peak_element_id": 1736,
+      "root_peak_location_m": [
+        0.0208463,
+        0.01886298,
+        0.04395088
+      ],
+      "midspan_outer_fibre_max_ip_von_mises_pa": 1734388.8770778277,
+      "midspan_peak_abs_sxx_pa": 1726938.0,
+      "midspan_monitor_method": "midspan_band_outer_fibre",
+      "midspan_peak_element_id": 1641,
+      "midspan_peak_location_m": [
+        0.4310345,
+        -0.01875,
+        0.04253426
+      ],
+      "midspan_beam_reference_abs_sxx_pa": 1652311.7597885448,
+      "midspan_abs_sxx_relative_error_vs_beam": 0.043213039617783125,
+      "global_max_frD_nodal_von_mises_pa": 4024870.853402006,
+      "global_ip_to_nodal_max_ratio": 1.1642109511125969,
+      "support_equilibrium_status": "EQUILIBRIUM_PASS",
+      "integration_point_export": {
+        "status": "INTEGRATION_POINT_STRESS_EXPORTED",
+        "records": 919,
+        "identifier_kind": "element_id+integration_point",
+        "stress_unit": "Pa",
+        "coordinate_unit": "m",
+        "source_kind": "CalculiX *EL PRINT COORD,S DAT records",
+        "output": "reports/m2_stress_recovery/level_02_h_0.03500/postprocess/integration_point_stress.csv"
+      },
+      "stress_data_distinction": "DAT: element integration-point stress; FRD: extrapolated and nodally averaged stress",
+      "level": 2,
+      "global_max_ip_von_mises_successive_change": 0.046592103358649106,
+      "root_10pct_max_ip_von_mises_successive_change": 0.046592103358649106,
+      "midspan_outer_fibre_max_ip_von_mises_successive_change": 0.5092652617411467
+    },
+    {
+      "mesh_size_m": 0.025,
+      "node_count": 678,
+      "tetrahedron_count": 1986,
+      "integration_point_count": 1986,
+      "integration_points_per_c3d4_element": 1,
+      "max_c3d4_centroid_coordinate_error_m": 5.001913845797365e-08,
+      "integration_point_audit_status": "INTEGRATION_POINT_STRESS_AUDIT_PASS",
+      "global_max_ip_von_mises_pa": 5193465.315464561,
+      "global_max_ip_element_id": 2765,
+      "global_max_ip_location_m": [
+        0.05098915,
+        0.006802795,
+        -0.04286369
+      ],
+      "root_10pct_max_ip_von_mises_pa": 5193465.315464561,
+      "root_peak_element_id": 2765,
+      "root_peak_location_m": [
+        0.05098915,
+        0.006802795,
+        -0.04286369
+      ],
+      "midspan_outer_fibre_max_ip_von_mises_pa": 1925724.0809797242,
+      "midspan_peak_abs_sxx_pa": 2167465.0,
+      "midspan_monitor_method": "midspan_band_outer_fibre",
+      "midspan_peak_element_id": 2627,
+      "midspan_peak_location_m": [
+        0.4251424,
+        0.006227915,
+        -0.0427151
+      ],
+      "midspan_beam_reference_abs_sxx_pa": 1693882.2934668653,
+      "midspan_abs_sxx_relative_error_vs_beam": 0.21849612636565513,
+      "global_max_frD_nodal_von_mises_pa": 4339618.648727418,
+      "global_ip_to_nodal_max_ratio": 1.196756152061318,
+      "support_equilibrium_status": "EQUILIBRIUM_PASS",
+      "integration_point_export": {
+        "status": "INTEGRATION_POINT_STRESS_EXPORTED",
+        "records": 1986,
+        "identifier_kind": "element_id+integration_point",
+        "stress_unit": "Pa",
+        "coordinate_unit": "m",
+        "source_kind": "CalculiX *EL PRINT COORD,S DAT records",
+        "output": "reports/m2_stress_recovery/level_03_h_0.02500/postprocess/integration_point_stress.csv"
+      },
+      "stress_data_distinction": "DAT: element integration-point stress; FRD: extrapolated and nodally averaged stress",
+      "level": 3,
+      "global_max_ip_von_mises_successive_change": 0.0977510313987012,
+      "root_10pct_max_ip_von_mises_successive_change": 0.0977510313987012,
+      "midspan_outer_fibre_max_ip_von_mises_successive_change": 0.09935753818093894
+    },
+    {
+      "mesh_size_m": 0.02,
+      "node_count": 1099,
+      "tetrahedron_count": 3415,
+      "integration_point_count": 3415,
+      "integration_points_per_c3d4_element": 1,
+      "max_c3d4_centroid_coordinate_error_m": 5.030722148676188e-08,
+      "integration_point_audit_status": "INTEGRATION_POINT_STRESS_AUDIT_PASS",
+      "global_max_ip_von_mises_pa": 5463549.356160791,
+      "global_max_ip_element_id": 4930,
+      "global_max_ip_location_m": [
+        0.0240454,
+        4.636666e-06,
+        -0.04436631
+      ],
+      "root_10pct_max_ip_von_mises_pa": 5463549.356160791,
+      "root_peak_element_id": 4930,
+      "root_peak_location_m": [
+        0.0240454,
+        4.636666e-06,
+        -0.04436631
+      ],
+      "midspan_outer_fibre_max_ip_von_mises_pa": 1918987.9656133794,
+      "midspan_peak_abs_sxx_pa": 1875932.0,
+      "midspan_monitor_method": "midspan_band_outer_fibre",
+      "midspan_peak_element_id": 5306,
+      "midspan_peak_location_m": [
+        0.4299335,
+        0.02066987,
+        -0.04587679
+      ],
+      "midspan_beam_reference_abs_sxx_pa": 1789061.663199424,
+      "midspan_abs_sxx_relative_error_vs_beam": 0.0463078282158287,
+      "global_max_frD_nodal_von_mises_pa": 4608918.509153205,
+      "global_ip_to_nodal_max_ratio": 1.1854298020913818,
+      "support_equilibrium_status": "EQUILIBRIUM_PASS",
+      "integration_point_export": {
+        "status": "INTEGRATION_POINT_STRESS_EXPORTED",
+        "records": 3415,
+        "identifier_kind": "element_id+integration_point",
+        "stress_unit": "Pa",
+        "coordinate_unit": "m",
+        "source_kind": "CalculiX *EL PRINT COORD,S DAT records",
+        "output": "reports/m2_stress_recovery/level_04_h_0.02000/postprocess/integration_point_stress.csv"
+      },
+      "stress_data_distinction": "DAT: element integration-point stress; FRD: extrapolated and nodally averaged stress",
+      "level": 4,
+      "global_max_ip_von_mises_successive_change": 0.04943380632073516,
+      "root_10pct_max_ip_von_mises_successive_change": 0.04943380632073516,
+      "midspan_outer_fibre_max_ip_von_mises_successive_change": 0.0035102436737750437
+    },
+    {
+      "mesh_size_m": 0.015,
+      "node_count": 2257,
+      "tetrahedron_count": 8149,
+      "integration_point_count": 8149,
+      "integration_points_per_c3d4_element": 1,
+      "max_c3d4_centroid_coordinate_error_m": 5.029928792863921e-08,
+      "integration_point_audit_status": "INTEGRATION_POINT_STRESS_AUDIT_PASS",
+      "global_max_ip_von_mises_pa": 5629059.229342635,
+      "global_max_ip_element_id": 10387,
+      "global_max_ip_location_m": [
+        0.02977071,
+        0.01428248,
+        -0.04665956
+      ],
+      "root_10pct_max_ip_von_mises_pa": 5629059.229342635,
+      "root_peak_element_id": 10387,
+      "root_peak_location_m": [
+        0.02977071,
+        0.01428248,
+        -0.04665956
+      ],
+      "midspan_outer_fibre_max_ip_von_mises_pa": 1966862.6801176078,
+      "midspan_peak_abs_sxx_pa": 2006661.0,
+      "midspan_monitor_method": "midspan_band_outer_fibre",
+      "midspan_peak_element_id": 11349,
+      "midspan_peak_location_m": [
+        0.4328629,
+        -0.008286905,
+        0.04664785
+      ],
+      "midspan_beam_reference_abs_sxx_pa": 1800482.8718410323,
+      "midspan_abs_sxx_relative_error_vs_beam": 0.10274686564345832,
+      "global_max_frD_nodal_von_mises_pa": 5423213.809584977,
+      "global_ip_to_nodal_max_ratio": 1.0379563533699976,
+      "support_equilibrium_status": "EQUILIBRIUM_PASS",
+      "integration_point_export": {
+        "status": "INTEGRATION_POINT_STRESS_EXPORTED",
+        "records": 8149,
+        "identifier_kind": "element_id+integration_point",
+        "stress_unit": "Pa",
+        "coordinate_unit": "m",
+        "source_kind": "CalculiX *EL PRINT COORD,S DAT records",
+        "output": "reports/m2_stress_recovery/level_05_h_0.01500/postprocess/integration_point_stress.csv"
+      },
+      "stress_data_distinction": "DAT: element integration-point stress; FRD: extrapolated and nodally averaged stress",
+      "level": 5,
+      "global_max_ip_von_mises_successive_change": 0.029402759224683533,
+      "root_10pct_max_ip_von_mises_successive_change": 0.029402759224683533,
+      "midspan_outer_fibre_max_ip_von_mises_successive_change": 0.024340649191313034
+    },
+    {
+      "mesh_size_m": 0.0125,
+      "node_count": 3536,
+      "tetrahedron_count": 13429,
+      "integration_point_count": 13429,
+      "integration_points_per_c3d4_element": 1,
+      "max_c3d4_centroid_coordinate_error_m": 5.026730305112419e-08,
+      "integration_point_audit_status": "INTEGRATION_POINT_STRESS_AUDIT_PASS",
+      "global_max_ip_von_mises_pa": 5934101.489876217,
+      "global_max_ip_element_id": 12112,
+      "global_max_ip_location_m": [
+        0.04280061,
+        0.00548962,
+        0.04706031
+      ],
+      "root_10pct_max_ip_von_mises_pa": 5934101.489876217,
+      "root_peak_element_id": 12112,
+      "root_peak_location_m": [
+        0.04280061,
+        0.00548962,
+        0.04706031
+      ],
+      "midspan_outer_fibre_max_ip_von_mises_pa": 1842145.9837474537,
+      "midspan_peak_abs_sxx_pa": 2030852.0,
+      "midspan_monitor_method": "midspan_band_outer_fibre",
+      "midspan_peak_element_id": 12495,
+      "midspan_peak_location_m": [
+        0.426056,
+        -0.01084573,
+        -0.04606354
+      ],
+      "midspan_beam_reference_abs_sxx_pa": 1820864.3659962888,
+      "midspan_abs_sxx_relative_error_vs_beam": 0.10339878730882958,
+      "global_max_frD_nodal_von_mises_pa": 5259123.189562426,
+      "global_ip_to_nodal_max_ratio": 1.1283442650009405,
+      "support_equilibrium_status": "EQUILIBRIUM_PASS",
+      "integration_point_export": {
+        "status": "INTEGRATION_POINT_STRESS_EXPORTED",
+        "records": 13429,
+        "identifier_kind": "element_id+integration_point",
+        "stress_unit": "Pa",
+        "coordinate_unit": "m",
+        "source_kind": "CalculiX *EL PRINT COORD,S DAT records",
+        "output": "reports/m2_stress_recovery/level_06_h_0.01250/postprocess/integration_point_stress.csv"
+      },
+      "stress_data_distinction": "DAT: element integration-point stress; FRD: extrapolated and nodally averaged stress",
+      "level": 6,
+      "global_max_ip_von_mises_successive_change": 0.051404961821767806,
+      "root_10pct_max_ip_von_mises_successive_change": 0.051404961821767806,
+      "midspan_outer_fibre_max_ip_von_mises_successive_change": 0.06770185287728642
+    },
+    {
+      "mesh_size_m": 0.01,
+      "node_count": 6011,
+      "tetrahedron_count": 25050,
+      "integration_point_count": 25050,
+      "integration_points_per_c3d4_element": 1,
+      "max_c3d4_centroid_coordinate_error_m": 5.03697218327982e-08,
+      "integration_point_audit_status": "INTEGRATION_POINT_STRESS_AUDIT_PASS",
+      "global_max_ip_von_mises_pa": 6056799.974329987,
+      "global_max_ip_element_id": 31928,
+      "global_max_ip_location_m": [
+        0.006160254,
+        -0.02316987,
+        -0.04816987
+      ],
+      "root_10pct_max_ip_von_mises_pa": 6056799.974329987,
+      "root_peak_element_id": 31928,
+      "root_peak_location_m": [
+        0.006160254,
+        -0.02316987,
+        -0.04816987
+      ],
+      "midspan_outer_fibre_max_ip_von_mises_pa": 1878667.1075828641,
+      "midspan_peak_abs_sxx_pa": 2005836.0,
+      "midspan_monitor_method": "midspan_band_outer_fibre",
+      "midspan_peak_element_id": 20346,
+      "midspan_peak_location_m": [
+        0.4265106,
+        0.008051667,
+        -0.04426878
+      ],
+      "midspan_beam_reference_abs_sxx_pa": 1747147.5747657642,
+      "midspan_abs_sxx_relative_error_vs_beam": 0.1289678843306411,
+      "global_max_frD_nodal_von_mises_pa": 5396660.277322077,
+      "global_ip_to_nodal_max_ratio": 1.1223237452581476,
+      "support_equilibrium_status": "EQUILIBRIUM_PASS",
+      "integration_point_export": {
+        "status": "INTEGRATION_POINT_STRESS_EXPORTED",
+        "records": 25050,
+        "identifier_kind": "element_id+integration_point",
+        "stress_unit": "Pa",
+        "coordinate_unit": "m",
+        "source_kind": "CalculiX *EL PRINT COORD,S DAT records",
+        "output": "reports/m2_stress_recovery/level_07_h_0.01000/postprocess/integration_point_stress.csv"
+      },
+      "stress_data_distinction": "DAT: element integration-point stress; FRD: extrapolated and nodally averaged stress",
+      "level": 7,
+      "global_max_ip_von_mises_successive_change": 0.020257972027108672,
+      "root_10pct_max_ip_von_mises_successive_change": 0.020257972027108672,
+      "midspan_outer_fibre_max_ip_von_mises_successive_change": 0.019439912312298566
+    }
+  ]
+}
