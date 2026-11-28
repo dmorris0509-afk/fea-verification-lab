@@ -169,14 +169,17 @@ def audit_integration_point_results(results: list[IntegrationPointResult], expec
     keys = [(r.element_id, r.integration_point) for r in results]
     if len(keys) != len(set(keys)):
         raise ValueError("Duplicate element/integration-point result keys")
+    counts: dict[int, int] = {}
+    for row in results:
+        counts[row.element_id] = counts.get(row.element_id, 0) + 1
     vm = [r.von_mises_pa for r in results]
     max_row = max(results, key=lambda r: r.von_mises_pa)
     return {
         "status": "INTEGRATION_POINT_STRESS_AUDIT_PASS",
         "element_count": len(actual_ids),
         "integration_point_record_count": len(results),
-        "integration_points_per_element_min": min(sum(1 for r in results if r.element_id == eid) for eid in actual_ids),
-        "integration_points_per_element_max": max(sum(1 for r in results if r.element_id == eid) for eid in actual_ids),
+        "integration_points_per_element_min": min(counts.values()),
+        "integration_points_per_element_max": max(counts.values()),
         "maximum_von_mises_pa": max(vm),
         "minimum_von_mises_pa": min(vm),
         "maximum_element_id": max_row.element_id,
