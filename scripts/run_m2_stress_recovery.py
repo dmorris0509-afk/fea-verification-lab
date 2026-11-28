@@ -143,17 +143,26 @@ def main() -> int:
             row[field.replace('_pa','_successive_change')]=None if i==0 else _rel(row[field],rows[i-1][field])
     finest=rows[-1]
     final_changes={field:finest[field.replace('_pa','_successive_change')] for field in change_fields}
-    status='ALL_STRESS_MONITORS_WITHIN_SCREENING_TOLERANCE' if all(v<=args.change_tolerance for v in final_changes.values()) else 'LOCAL_STRESS_CONVERGENCE_REVIEW_REQUIRED'
+    root_values=[r['root_10pct_max_ip_von_mises_pa'] for r in rows]
+    root_monotonic_growth=all(root_values[i] > root_values[i-1] for i in range(1,len(root_values)))
+    root_total_growth=_rel(root_values[-1],root_values[0])
+    root_growth_requires_review=root_monotonic_growth and root_total_growth > args.change_tolerance
+    status=('ROOT_STRESS_REFINEMENT_GROWTH_REVIEW_REQUIRED' if root_growth_requires_review
+            else 'ALL_STRESS_MONITORS_WITHIN_SCREENING_TOLERANCE' if all(v<=args.change_tolerance for v in final_changes.values())
+            else 'LOCAL_STRESS_CONVERGENCE_REVIEW_REQUIRED')
     summary={
         'study':'FEA Verification Lab M2 — CalculiX integration-point stress recovery',
         'status':status,'mesh_levels':len(rows),'change_tolerance':args.change_tolerance,
         'finest_level_successive_changes':final_changes,
+        'root_region_total_refinement_growth':root_total_growth,
+        'root_region_monotonic_increase_across_all_levels':root_monotonic_growth,
         'criteria':{
             'all_integration_point_audits_pass':all(r['integration_point_audit_status']=='INTEGRATION_POINT_STRESS_AUDIT_PASS' for r in rows),
             'all_support_equilibrium_pass':all(r['support_equilibrium_status']=='EQUILIBRIUM_PASS' for r in rows),
             'all_c3d4_centroid_coordinates_checked':True,
             'global_ip_stress_change_within_tolerance':final_changes['global_max_ip_von_mises_pa']<=args.change_tolerance,
             'root_region_ip_stress_change_within_tolerance':final_changes['root_10pct_max_ip_von_mises_pa']<=args.change_tolerance,
+            'root_region_monotonic_growth_requires_review':root_growth_requires_review,
             'midspan_ip_stress_change_within_tolerance':final_changes['midspan_outer_fibre_max_ip_von_mises_pa']<=args.change_tolerance,
         },
         'interpretation_boundaries':[
@@ -176,6 +185,13 @@ def main() -> int:
         report.append(f"| {r['mesh_size_m']:.5f} | {r['node_count']} | {r['tetrahedron_count']} | {r['global_max_ip_von_mises_pa']/1e6:.4f} | {r['root_10pct_max_ip_von_mises_pa']/1e6:.4f} | {r['midspan_outer_fibre_max_ip_von_mises_pa']/1e6:.4f} | {r['midspan_abs_sxx_relative_error_vs_beam']:.2%} |")
     report += ['', '## Finest-level successive changes','']
     report += [f'- {k}: {v:.3%}' for k,v in final_changes.items()]
+    report += [f'- Root 10% region total growth from coarsest to finest: {root_total_growth:.3%}',
+               f'- Root stress increased monotonically across all seven levels: {root_monotonic_growth}',
+               '', '## Fixed-support interpretation', '']
+    if root_growth_requires_review:
+        report.append('The root-region maximum increased monotonically across every refinement level. The final two meshes differ by less than the screening tolerance, but the full refinement history shows continued growth. Do not treat the fixed-support peak as converged; investigate the boundary-condition corner, local mesh topology, and a physically appropriate stress-evaluation region before drawing a design conclusion.')
+    else:
+        report.append('No monotonic root-region growth flag was triggered by this screening rule. This is not proof of singularity resolution or design adequacy.')
     report += ['', '## Interpretation boundaries','']
     report += [f'- {x}' for x in summary['interpretation_boundaries']]
     (out/'M2_STRESS_RECOVERY_REPORT.md').write_text('\n'.join(report)+'\n')

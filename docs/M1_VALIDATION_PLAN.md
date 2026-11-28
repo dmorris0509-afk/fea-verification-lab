@@ -49,3 +49,12 @@ The finest two mesh levels are compared for mean tip displacement and the midspa
 The CalculiX input deck now requests `COORD, S` through `*EL PRINT, ELSET=EALL`, in addition to the existing FRD nodal stress output. CalculiX documents `*EL PRINT` stress as integration-point output in the ASCII `.dat` file, while `*EL FILE` writes element stresses extrapolated to and averaged at nodes in the `.frd` file. M2 will parse the actual `.dat` records, preserve element and integration-point identity, compare integration-point tensors against the FRD nodal results without conflating the two, and add a fixed-support stress concentration review.
 
 **M2 status:** the `COORD,S` request has been exercised against a fresh live CalculiX run. The strict parser recovered 1,986 element/IP stress tensors for 1,986 C3D4 elements, joined them to 1,986 integration-point coordinates, verified all element IDs and tensor arithmetic, and checked the DAT coordinates against independent tetrahedron centroids (maximum discrepancy approximately `5.01e-8 m`). The seven-level M2 stress-recovery study is now the active validation task; its convergence and support-region conclusions remain pending.
+
+
+## M2 — Seven-level integration-point stress results (review required)
+
+The live seven-level CalculiX study completed successfully in workflow run [46191675124](https://github.com/dmorris0509-afk/fea-verification-lab/actions/runs/46191675124). All 7 meshes passed integration-point record coverage, C3D4 centroid-coordinate checks, stress tensor arithmetic, and support equilibrium. The finest mesh contained 25,050 C3D4 elements and 25,050 integration-point stress records.
+
+The finest-level changes were 2.03% for global maximum integration-point von Mises stress, 2.03% for the root 10% region maximum, and 1.94% for the midspan outer-fibre monitor. However, the root-region maximum increased monotonically from 4.467 MPa on the coarsest mesh to 6.057 MPa on the finest mesh (35.6% total growth). Therefore the small change between the final two meshes is insufficient to claim fixed-support stress convergence. The root peak remains under review as a possible boundary-condition stress concentration or singularity indicator; no singularity is asserted or resolved by this study.
+
+The study distinguishes DAT integration-point stresses from FRD extrapolated/averaged nodal stresses. The beam-reference comparison at midspan is diagnostic only. Material allowables, yield, fatigue, fracture, and design safety remain outside scope.
