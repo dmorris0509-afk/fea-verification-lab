@@ -324,9 +324,32 @@ def run_full_external_pipeline(model: BeamModel, outdir: str | Path,
                         manifest["claims"]["frd_nodal_stress_extracted"] = True
                         manifest["claims"]["nodal_stress_tensor_arithmetic_checked"] = True
                         manifest["claims"]["integration_point_stress_verified"] = False
+                        dat_path = out / "cantilever.dat"
+                        if dat_path.exists():
+                            from .calculix_dat import (
+                                read_integration_point_results,
+                                export_integration_point_csv,
+                                audit_integration_point_results,
+                            )
+                            ip_results = read_integration_point_results(dat_path)
+                            ip_audit = audit_integration_point_results(ip_results, set(mesh.tetrahedra))
+                            ip_export = export_integration_point_csv(ip_results, out / "postprocess" / "integration_point_stress.csv")
+                            (out / "integration_point_stress_audit.json").write_text(
+                                json.dumps(ip_audit, indent=2), encoding="utf-8"
+                            )
+                            manifest["integration_point_stress"] = {**ip_audit, "export": ip_export}
+                            manifest["claims"]["integration_point_stress_extracted"] = True
+                            manifest["claims"]["integration_point_stress_tensor_arithmetic_checked"] = True
+                        else:
+                            manifest["integration_point_stress"] = {"status": "INTEGRATION_POINT_OUTPUT_MISSING"}
+                            manifest["claims"]["integration_point_stress_extracted"] = False
                         if equilibrium["status"] == "EQUILIBRIUM_PASS":
-                            manifest["status"] = "GLOBAL_EQUILIBRIUM_AND_FRD_POSTPROCESS_PASS_STRESS_CONVERGENCE_PENDING"
-                            manifest["message"] = "CalculiX completed; global force/moment equilibrium and FRD nodal stress tensor arithmetic checks passed. Integration-point stress recovery, mesh convergence and design adequacy remain unverified."
+                            if manifest.get("integration_point_stress", {}).get("status") == "INTEGRATION_POINT_STRESS_AUDIT_PASS":
+                                manifest["status"] = "GLOBAL_EQUILIBRIUM_FRD_AND_INTEGRATION_POINT_OUTPUT_PASS_CONVERGENCE_PENDING"
+                                manifest["message"] = "CalculiX completed; global equilibrium, FRD nodal post-processing, and DAT integration-point stress extraction/coverage/tensor arithmetic checks passed. Stress convergence, singularity resolution and design adequacy remain unverified."
+                            else:
+                                manifest["status"] = "GLOBAL_EQUILIBRIUM_AND_FRD_POSTPROCESS_PASS_INTEGRATION_POINT_OUTPUT_PENDING"
+                                manifest["message"] = "CalculiX completed; global equilibrium and FRD nodal post-processing passed, but integration-point DAT output was not verified."
                         else:
                             manifest["status"] = "EQUILIBRIUM_REVIEW_FRD_POSTPROCESS_COMPLETE"
                             manifest["message"] = "CalculiX completed and FRD data were extracted, but global equilibrium checks require review."

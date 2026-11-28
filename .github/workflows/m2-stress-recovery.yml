@@ -1,0 +1,37 @@
+name: M2 Integration-Point Stress Recovery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - 'scripts/run_m2_stress_recovery.py'
+      - 'examples/benchmark.json'
+      - '.github/workflows/m2-stress-recovery.yml'
+jobs:
+  stress-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project and test dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Install Gmsh and CalculiX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gmsh calculix-ccx python3-numpy
+      - name: Check toolchain
+        run: python3 scripts/doctor.py
+      - name: Run Python tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Execute seven-level integration-point stress study
+        run: python3 scripts/run_m2_stress_recovery.py --model examples/benchmark.json --outdir reports/m2_stress_recovery --mesh-sizes 0.05 0.035 0.025 0.02 0.015 0.0125 0.01 --change-tolerance 0.05
+      - name: Upload full DAT, FRD, mesh and stress evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fea-m2-integration-point-stress-evidence
+          path: reports/m2_stress_recovery/
+          if-no-files-found: warn
